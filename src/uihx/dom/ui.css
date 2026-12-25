@@ -1,0 +1,94 @@
+/* Styles for the components in uihx.dom. ThemeCss supplies the --ui- colors. */
+.ui-button {
+  display: inline-flex;
+  vertical-align: middle;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ui-text);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.ui-button-primary {
+  background: var(--ui-accent);
+  color: var(--ui-on-accent);
+}
+.ui-button-outline {
+  border-color: var(--ui-control-border);
+}
+.ui-button-quiet {
+  color: var(--ui-accent);
+}
+.ui-button-destructive {
+  border-color: var(--ui-danger);
+  background: var(--ui-danger-surface);
+  color: var(--ui-danger);
+}
+.ui-button:hover:not(:disabled) {
+  text-decoration: underline;
+}
+.ui-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.ui-button:focus-visible {
+  outline: 3px solid var(--ui-focus);
+  outline-offset: 2px;
+}
+.ui-icon {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ui-chip {
+  display: inline-flex;
+  vertical-align: middle;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--ui-raised);
+  color: var(--ui-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.ui-chip-success {
+  background: var(--ui-success-surface);
+  color: var(--ui-success);
+}
+.ui-chip-warning {
+  background: var(--ui-warning-surface);
+  color: var(--ui-warning);
+}
+.ui-chip-danger {
+  background: var(--ui-danger-surface);
+  color: var(--ui-danger);
+}
+.ui-dialog {
+  max-width: min(520px, calc(100vw - 32px));
+  padding: 24px;
+  border: 1px solid var(--ui-border);
+  border-radius: 22px;
+  background: var(--ui-surface);
+  color: var(--ui-text);
+}
+.ui-dialog::backdrop {
+  background: rgb(6 8 22 / 0.6);
+}
+@media (forced-colors: active) {
+  .ui-button,
+  .ui-chip {
+    border: 1px solid;
+  }
+}

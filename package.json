@@ -1,0 +1,41 @@
+{
+  "name": "ui-hx",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.13.1",
+  "engines": {
+    "node": "22.22.0",
+    "pnpm": "10.13.1"
+  },
+  "scripts": {
+    "build": "node scripts/clean.mjs && haxe test/core.hxml && haxe test/dom.hxml && tsc -p tsconfig.json && esbuild build/generated/core/index.ts --bundle --platform=node --format=esm --outfile=build/core.mjs && esbuild build/generated/dom/index.tsx --bundle --jsx=automatic --outfile=build/dom.js",
+    "check": "pnpm build && pnpm test && pnpm format:check",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "hooks:install": "node tools/hooks/install.mjs",
+    "hooks:status": "node tools/hooks/install.mjs --status",
+    "postinstall": "lix download",
+    "prepare": "node tools/hooks/install.mjs --auto",
+    "test": "node build/core.mjs > build/theme.css && node --test test/compile-errors.test.mjs && playwright test",
+    "test:hooks": "node --test tools/hooks/hooks.test.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.1",
+    "@types/node": "22.20.1",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "esbuild": "0.28.2",
+    "lix": "15.12.4",
+    "prettier": "3.6.2",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "typescript": "5.5.4"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}
