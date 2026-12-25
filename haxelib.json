@@ -1,0 +1,12 @@
+{
+  "name": "ui-hx",
+  "url": "https://github.com/fullofcaffeine/ui-hx",
+  "license": "MIT",
+  "tags": ["components", "genes", "haxe", "react", "theme"],
+  "description": "Typed theme colors and small accessible React components for Haxe.",
+  "version": "0.1.0",
+  "releasenote": "First version: theme, contrast check, and four React DOM components.",
+  "contributors": ["fullofcaffeine"],
+  "classPath": "src",
+  "dependencies": { "genes-ts": "1.39.0" }
+}
