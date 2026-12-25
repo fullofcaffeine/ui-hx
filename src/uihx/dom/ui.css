@@ -5,8 +5,9 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
+  box-sizing: border-box;
   min-height: 40px;
-  padding: 0 18px;
+  padding: 6px 18px;
   border: 1px solid transparent;
   border-radius: 999px;
   background: transparent;
@@ -25,6 +26,10 @@
 .ui-button-quiet {
   color: var(--ui-accent);
 }
+.ui-button-icon {
+  width: 40px;
+  padding: 0;
+}
 .ui-button-destructive {
   border-color: var(--ui-danger);
   background: var(--ui-danger-surface);
@@ -37,7 +42,8 @@
   opacity: 0.55;
   cursor: not-allowed;
 }
-.ui-button:focus-visible {
+.ui-button:focus-visible,
+.ui-dialog:focus-visible {
   outline: 3px solid var(--ui-focus);
   outline-offset: 2px;
 }
@@ -76,6 +82,7 @@
   color: var(--ui-danger);
 }
 .ui-dialog {
+  box-sizing: border-box;
   max-width: min(520px, calc(100vw - 32px));
   padding: 24px;
   border: 1px solid var(--ui-border);
@@ -84,11 +91,14 @@
   color: var(--ui-text);
 }
 .ui-dialog::backdrop {
-  background: rgb(6 8 22 / 0.6);
+  background: rgb(0 0 0 / 0.55);
 }
 @media (forced-colors: active) {
   .ui-button,
   .ui-chip {
     border: 1px solid;
+  }
+  .ui-button:disabled {
+    opacity: 1;
   }
 }

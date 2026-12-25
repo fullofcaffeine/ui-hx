@@ -37,6 +37,6 @@ class ThemeCss {
       {name: "danger-surface", color: palette.danger.surface}
     ];
     return '  color-scheme: $scheme;\n'
-      + [for (value in values) '  --ui-${value.name}: ${value.color};\n'].join("");
+      + [for (value in values) '  --ui-${value.name}: ${value.color.css()};\n'].join("");
   }
 }

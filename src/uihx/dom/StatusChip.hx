@@ -3,6 +3,7 @@ package uihx.dom;
 import genes.react.Element;
 import genes.react.JSX.*;
 import uihx.dom.Icon;
+import uihx.dom.internal.Words;
 
 enum abstract StatusTone(String) to String {
   final Neutral = "neutral";
@@ -29,6 +30,6 @@ function StatusChip(props:StatusChipProps):Element {
   };
   return <span className={'ui-chip ui-chip-${props.tone}'}>
     {name == null ? null : icon(name)}
-    {props.label}
+    {Words.check(props.label, "StatusChip")}
   </span>;
 }

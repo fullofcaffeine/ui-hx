@@ -7,9 +7,9 @@ mistakes.
 
 ```haxe
 <StatusChip tone={Success} label="Ready" />
-<Button look={Primary} icon={Folder} onClick={_ -> open.set(true)}>Remove a file</Button>
+<Button label="Remove a file" look={Primary} icon={Folder} onClick={() -> open.set(true)} />
 <Dialog open={open.value} title="Remove this file?" onClose={() -> open.set(false)}>
-  <Button onClick={_ -> open.set(false)}>Keep</Button>
+  <Button label="Keep" onClick={() -> open.set(false)} />
 </Dialog>
 ```
 
@@ -20,28 +20,30 @@ mistakes.
 - **Unreadable colors fail a test.** `Contrast.problems` checks each important
   pair against the WCAG 2.2 AA minimums.
 - **Mistakes stop at compile time.** A misspelled property, an unknown look, a
-  dialog without a title, or a color such as `#fff` does not compile.
+  button without a label, or a color such as `#fff` does not compile. The
+  browser console reports an empty label.
 - **Correct behavior is the default.** A button does not submit a form by
-  accident. A dialog keeps the focus inside and gives it back.
+  accident. The page behind a dialog is inert, and the focus returns when the
+  dialog closes or disappears.
 
 ## Use it
 
 1. Write your colors once. A missing color does not compile. See
    [`ExampleTheme.hx`](test/uihx/test/ExampleTheme.hx).
-2. Put the result of `ThemeCss.render(theme)` in your page, before
-   [`ui.css`](src/uihx/dom/ui.css).
+2. Put the result of `UiStyles.render(theme)` in a `style` element of your page.
 3. Check `Contrast.problems(theme.light)` and `Contrast.problems(theme.dark)`
    in a test.
 
 React Native code can read the same theme fields directly. There are no React
 Native components yet.
 
-| Component    | Use it for                                   |
-| ------------ | -------------------------------------------- |
-| `Button`     | An action                                    |
-| `StatusChip` | A short state in words                       |
-| `Dialog`     | A question that the person must answer first |
-| `Icon`       | A decorative drawing beside text             |
+| Component    | Use it for                                           |
+| ------------ | ---------------------------------------------------- |
+| `Button`     | An action                                            |
+| `IconButton` | An action with only a drawing, such as Back or Close |
+| `StatusChip` | A short state in words                               |
+| `Dialog`     | A question that the person must answer first         |
+| `Icon`       | A decorative drawing beside text                     |
 
 [`docs/GUIDE.md`](docs/GUIDE.md) is the complete reference on one page. Give it
 to your AI coding agent.
@@ -50,7 +52,9 @@ to your AI coding agent.
 
 - The version is before 1.0, so names can change.
 - It needs [Genes](https://github.com/fullofcaffeine/genes-ts) and React 19.
-- The browser tests run in Chromium only.
+- Install it with [Lix](https://github.com/lix-pm/lix.client). It is not on
+  lib.haxe.org, because Genes is not there.
+- The browser tests run in Chromium only. No test uses a real screen reader.
 
 ## Work on the library
 

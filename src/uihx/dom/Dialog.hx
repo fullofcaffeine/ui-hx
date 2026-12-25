@@ -4,15 +4,15 @@ import genes.react.DialogElement;
 import genes.react.Element;
 import genes.react.JSX.*;
 import genes.react.Node;
-import genes.react.React.deps;
-import genes.react.React.useEffect;
 import genes.react.React.useRef;
 import genes.react.SyntheticEvent;
+import uihx.dom.internal.ReactHooks;
+import uihx.dom.internal.Words;
 
 typedef DialogProps = {
   final open:Bool;
   final title:String;
-  /** Runs when the person presses Escape. Set `open` to false here. */
+  /** Runs when the person closes the dialog. Set `open` to false here. */
   final onClose:()->Void;
   /** The content and its buttons. */
   final children:Node;
@@ -21,14 +21,17 @@ typedef DialogProps = {
 /**
  * A modal dialog on the native `dialog` element.
  *
- * The browser keeps the focus inside, makes the page behind it inert, and
- * returns the focus after the dialog closes. The caller owns the open state.
+ * The page behind it is inert while it is open. The focus returns when it
+ * closes, also when the caller removes the whole component. `open` always
+ * decides: if the browser closes the dialog and the caller keeps `open`, the
+ * dialog opens again.
  */
 @:genes.reactComponent
 function Dialog(props:DialogProps):Element {
   final element = useRef((null : Null<DialogElement>));
+  final titleId = ReactHooks.useId();
 
-  useEffect(() -> {
+  ReactHooks.useLayoutEffect(() -> {
     final dialog = element.current;
     if (dialog != null && dialog.open != props.open) {
       if (props.open)
@@ -36,16 +39,35 @@ function Dialog(props:DialogProps):Element {
       else
         dialog.close();
     }
-  }, deps(props.open));
+    return () -> {};
+  });
+  ReactHooks.useLayoutEffect(() -> {
+    final dialog = element.current;
+    return () -> {
+      // Close before the element leaves the page. Then the browser can still
+      // return the focus.
+      if (dialog != null && dialog.open)
+        dialog.close();
+    };
+  }, []);
 
   function cancel(event:SyntheticEvent<DialogElement>):Void {
-    // The state of the caller closes the dialog, so the two cannot disagree.
     event.preventDefault();
     props.onClose();
   }
 
-  return <dialog className="ui-dialog" ref={element} aria-label={props.title} onCancel={cancel}>
-    <h2>{props.title}</h2>
+  // The browser closes the dialog itself for a form with the dialog method, and
+  // for a repeated Escape.
+  function closed(event:SyntheticEvent<DialogElement>):Void {
+    final dialog = element.current;
+    if (props.open && dialog != null && !dialog.open) {
+      dialog.showModal();
+      props.onClose();
+    }
+  }
+
+  return <dialog className="ui-dialog" ref={element} aria-labelledby={titleId} onCancel={cancel} onClose={closed}>
+    <h2 id={titleId}>{Words.check(props.title, "Dialog")}</h2>
     {props.children}
   </dialog>;
 }

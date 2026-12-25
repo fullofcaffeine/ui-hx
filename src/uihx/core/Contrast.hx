@@ -37,6 +37,8 @@ class Contrast {
       check('accent on ${back.name}', palette.accent, back.color, TEXT);
       check('controlBorder on ${back.name}', palette.controlBorder, back.color, CONTROL);
       check('focus on ${back.name}', palette.focus, back.color, CONTROL);
+      // The outline of a destructive button.
+      check('danger on ${back.name}', palette.danger.text, back.color, CONTROL);
     }
     check("onAccent on accent", palette.onAccent, palette.accent, TEXT);
     check("success", palette.success.text, palette.success.surface, TEXT);

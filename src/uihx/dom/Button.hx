@@ -2,9 +2,8 @@ package uihx.dom;
 
 import genes.react.Element;
 import genes.react.JSX.*;
-import genes.react.MouseEvent;
-import genes.react.Node;
 import uihx.dom.Icon;
+import uihx.dom.internal.Words;
 
 /** Each name is used once in this library, so a view can import them all. */
 enum abstract ButtonLook(String) to String {
@@ -17,9 +16,8 @@ enum abstract ButtonLook(String) to String {
 }
 
 typedef ButtonProps = {
-  /** The visible words. They are also the accessible name. */
-  final children:Node;
-  final onClick:MouseEvent<js.html.Element>->Void;
+  final label:String;
+  final onClick:()->Void;
   /** `Outline` when omitted. */
   @:optional final look:ButtonLook;
   @:optional final icon:IconName;
@@ -29,14 +27,14 @@ typedef ButtonProps = {
 /**
  * A native button that never submits a form by accident.
  *
- * `<Button look={Primary} onClick={save}>Save</Button>`
+ * `<Button label="Save" look={Primary} onClick={save} />`
  */
 @:genes.reactComponent
 function Button(props:ButtonProps):Element {
   final look:ButtonLook = props.look == null ? Outline : props.look;
   return <button className={'ui-button ui-button-$look'} type="button"
-    disabled={props.disabled == true} onClick={props.onClick}>
+    disabled={props.disabled == true} onClick={_ -> props.onClick()}>
     {props.icon == null ? null : icon(props.icon)}
-    {props.children}
+    {Words.check(props.label, "Button")}
   </button>;
 }

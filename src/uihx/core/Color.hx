@@ -23,7 +23,19 @@ abstract Color(String) to String {
 
   /** One channel from 0 to 255. `index` is 0 for red, 1 for green, 2 for blue. */
   public function channel(index:Int):Int {
-    final value = Std.parseInt("0x" + this.substr(1 + index * 2, 2));
-    return value == null ? 0 : value;
+    final value = Std.parseInt("0x" + css().substr(1 + index * 2, 2));
+    if (value == null || index < 0 || index > 2)
+      throw new haxe.Exception('A color has the channels 0, 1, and 2, not $index.');
+    return value;
+  }
+
+  /**
+   * The checked text. JavaScript code can pass a wrong value that Haxe never
+   * saw. That value must not count as black or reach a style sheet.
+   */
+  public function css():String {
+    if (!~/^#[0-9a-f]{6}$/.match(this))
+      throw new haxe.Exception('"$this" is not a color.');
+    return this;
   }
 }
