@@ -1,0 +1,21 @@
+#!/usr/bin/env sh
+# Runs the secret scan and the file policy. See docs/GIT_HOOKS.md.
+# It uses the checks of this worktree. A worktree of an older branch has none,
+# so it uses the checks of the primary checkout.
+ROOT_DIR=$(git rev-parse --show-toplevel)
+HOOK="$ROOT_DIR/tools/hooks/git-hook.sh"
+if [ ! -f "$HOOK" ]; then
+  _common_dir=$(git rev-parse --git-common-dir 2>/dev/null || true)
+  case "$_common_dir" in
+    /* | "") ;;
+    *) _common_dir="$ROOT_DIR/$_common_dir" ;;
+  esac
+  if [ -n "$_common_dir" ]; then
+    HOOK="$(CDPATH= cd -- "$_common_dir/.." 2>/dev/null && pwd)/tools/hooks/git-hook.sh"
+  fi
+fi
+if [ ! -f "$HOOK" ]; then
+  echo >&2 "ui-hx-hooks: tools/hooks/git-hook.sh is missing in both the linked and primary worktrees"
+  exit 1
+fi
+exec sh "$HOOK" pre-commit "$@"

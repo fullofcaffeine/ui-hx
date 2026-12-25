@@ -1,0 +1,4 @@
+# Copied from GameCarry. Keep the format of the source. See docs/GIT_HOOKS.md.
+tools/hooks/
+build/
+pnpm-lock.yaml
