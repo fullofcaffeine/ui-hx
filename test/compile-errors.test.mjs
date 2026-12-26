@@ -71,6 +71,11 @@ const cases = [
     `return <Button icon={Close} ${save} />;`,
     /label/u,
   ],
+  [
+    "a drawing button without a label",
+    `return <IconButton icon={Close} ${save} />;`,
+    /label/u,
+  ],
   ["a state without words", "return <StatusChip tone={Success} />;", /label/u],
   [
     "a dialog without a title",
